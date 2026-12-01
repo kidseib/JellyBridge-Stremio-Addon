@@ -6,16 +6,21 @@ JellyBridge connects an existing Jellyfin user account to Stremio and JoPlay. It
 
 This is a self-hosted add-on. Each person deploys JellyBridge to **their own Cloudflare account**, using **their own Jellyfin server and login**. Requests count toward the quota of the account hosting that copy.
 
-1. Download this repository and install Node.js 22.12 or later.
-2. Copy `wrangler.jsonc` to `wrangler.local.jsonc`. Edit the local file and enter your Jellyfin server URL in `JELLYFIN_SERVERS`.
-3. In a terminal opened in the project folder, follow the deploy commands below. Add your own `SESSION_SECRET` and `SETUP_KEY` in Cloudflare.
-4. Open your own Worker URL, sign in, choose libraries, and click **Create add-on**. In JoPlay, paste the private manifest under **Settings → Add-ons → Add from your phone**.
+Download this repository, install Node.js 22.12 or later, and open a terminal in the project folder. Run `npm ci` once, then:
 
-Keep your manifest URL and keys private.
+```sh
+npm run setup
+```
 
-## Deploy on Cloudflare Workers Free
+Enter your public HTTPS Jellyfin server URL. Wrangler will prompt you to sign in to your own Cloudflare account or select an account as needed. Use a Workers Free account and follow any prompts to enable its `workers.dev` subdomain.
 
-Use Node.js 22.12 or later, npm and a Cloudflare account on the Workers Free plan. Enable a `workers.dev` subdomain in the Cloudflare dashboard if your account does not already have one.
+The script creates a new Worker, generates and uploads two secrets, and opens the setup page when the terminal can launch a browser. Save the **Deployment setup key** shown in the terminal. On the setup page, enter your Jellyfin login and that key, choose your libraries, and click **Create add-on**. In JoPlay, paste the private manifest under **Settings → Add-ons → Add from your phone**.
+
+Keep your manifest URL and keys private. To update an existing Worker, keep its `wrangler.local.jsonc` and run `npm run deploy -- --config wrangler.local.jsonc`. Keep using the original setup key.
+
+## Manual deployment on Cloudflare Workers Free
+
+Use these steps if you prefer configuring the Worker and secrets yourself. Enable a `workers.dev` subdomain in the Cloudflare dashboard if your account does not already have one.
 
 ### 1. Approve your Jellyfin server
 
