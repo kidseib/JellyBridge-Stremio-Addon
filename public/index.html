@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>JellyBridge · Setup</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>JellyBridge</h1>
+      <p>Connect your Jellyfin libraries to Stremio and JoPlay.</p>
+    </header>
+    <section aria-labelledby="connection-heading">
+      <h2 id="connection-heading">Connect to Jellyfin</h2>
+      <form id="connection">
+        <label>Server URL <input id="server" type="url" placeholder="https://jellyfin.example.com" required></label>
+        <div class="pair">
+          <label>Username <input id="username" autocomplete="username" required></label>
+          <label>Password <input id="password" type="password" autocomplete="current-password"></label>
+        </div>
+        <label>Deployment setup key <input id="setup-key" type="password" autocomplete="off" required aria-describedby="setup-help"></label>
+        <p id="setup-help" class="hint">Use the key set by the person who deployed JellyBridge.</p>
+        <button type="submit">Test connection</button>
+      </form>
+      <form id="selection" hidden>
+        <fieldset>
+          <legend>Libraries to include</legend>
+          <div id="libraries"></div>
+        </fieldset>
+        <label>Playback mode
+          <select id="mode">
+            <option value="direct">Direct from Jellyfin · requires playback headers</option>
+            <option id="relay" value="relay" hidden>Compatibility relay · plain HTTPS playback URL</option>
+          </select>
+        </label>
+        <label class="check" id="direct-consent"><input type="checkbox" id="accept-direct"> Allow my playback client to receive my Jellyfin session token as a request header.</label>
+        <p class="hint">JoPlay’s support for direct playback headers is unverified.</p>
+        <button type="submit">Create add-on</button>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="install" aria-labelledby="install-heading" hidden>
+      <h2 id="install-heading">Install JellyBridge</h2>
+      <label>Private manifest URL <input id="manifest-url" readonly></label>
+      <div class="actions">
+        <a id="stremio" class="button">Install in Stremio</a>
+        <button id="copy" type="button" class="secondary">Copy Manifest URL</button>
+      </div>
+      <p class="hint">In JoPlay, open Settings → Add-ons → Add from your phone or Add by link. Keep this URL private.</p>
+      <p id="expiration" class="hint"></p>
+    </section>
+    <section aria-labelledby="revoke-heading">
+      <details id="management">
+        <summary id="revoke-heading">Revoke access</summary>
+        <p class="hint">Save the installation ID and management key privately so you can revoke access later.</p>
+        <form id="revoke">
+          <label>Installation ID <input id="installation" pattern="[a-f0-9]{64}" autocomplete="off" required></label>
+          <label>Management key <input id="management-key" type="password" pattern="[a-f0-9]{64}" autocomplete="off" required></label>
+          <label class="check"><input id="show-key" type="checkbox"> Show management key</label>
+          <button class="secondary" type="submit">Revoke connection</button>
+        </form>
+        <p id="revoke-status" role="status" aria-live="polite"></p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
