@@ -6,15 +6,44 @@ JellyBridge connects an existing Jellyfin user account to Stremio and JoPlay. It
 
 This is a self-hosted add-on. Each person deploys JellyBridge to **their own Cloudflare account**, using **their own Jellyfin server and login**. Requests count toward the quota of the account hosting that copy.
 
-Download this repository, install Node.js 22.12 or later, and open a terminal in the project folder. Run `npm ci` once, then:
+If JellyBridge already works on your PS4, you can keep using it. These steps are for setting up a new copy.
 
-```sh
+### 1. Download JellyBridge on Windows
+
+1. Install **Node.js LTS** (version 22.12 or newer). Use the Windows installer and keep its default options. [Download Node.js](https://nodejs.org/en/download)
+2. On this GitHub page, click the green **Code** button, then **Download ZIP**.
+3. In your **Downloads** folder, right-click the ZIP and choose **Extract All**. Open the extracted folder that contains `package.json`.
+
+### 2. Open Command Prompt in the JellyBridge folder
+
+In File Explorer, click the **address bar at the top**, type `cmd`, and press **Enter**. A Command Prompt window opens in that folder.
+
+Type this command, press **Enter**, and wait until the prompt comes back:
+
+```bat
+npm ci
+```
+
+Then type this command and press **Enter**:
+
+```bat
 npm run setup
 ```
 
-Enter your public HTTPS Jellyfin server URL. Wrangler will prompt you to sign in to your own Cloudflare account or select an account as needed. Use a Workers Free account and follow any prompts to enable its `workers.dev` subdomain.
+On macOS or Linux, run the same two commands in a terminal in the extracted folder.
 
-The script creates a new Worker, generates and uploads two secrets, and opens the setup page when the terminal can launch a browser. Save the **Deployment setup key** shown in the terminal. On the setup page, enter your Jellyfin login and that key, choose your libraries, and click **Create add-on**. In JoPlay, paste the private manifest under **Settings → Add-ons → Add from your phone**.
+### 3. Set up your own Cloudflare Worker
+
+1. When asked for your **public HTTPS Jellyfin server URL**, paste the address you use to open Jellyfin, such as `https://jellyfin.example.com`, and press **Enter**.
+2. If Cloudflare opens in your browser, sign in to **your own Cloudflare account** and authorize Wrangler. Use a Workers Free account. Follow any prompts to enable your `workers.dev` address, then return to Command Prompt.
+3. Wait until you see **Open JellyBridge** and **Deployment setup key** in the terminal. Save the key in your password manager. If the page does not open automatically, copy the HTTPS address shown next to **Open JellyBridge** into your browser.
+
+### 4. Connect Jellyfin and add it to JoPlay
+
+1. On your JellyBridge page, enter the same server address, your usual Jellyfin username and password, and the **Deployment setup key** from Command Prompt.
+2. Click **Test connection**, choose your libraries, and choose a playback mode. For **Direct**, check the box that allows your playback client to receive the Jellyfin session token. Click **Create add-on**.
+3. Click **Copy Manifest URL**. On your PS4, open **JoPlay → Settings → Add-ons → Add from your phone** and paste the URL in the phone setup page. You can also use **Add by link** on the PS4.
+4. Open a title from your Jellyfin library and select **JellyBridge · Direct** to test playback.
 
 Keep your manifest URL and keys private. To update an existing Worker, keep its `wrangler.local.jsonc` and run `npm run deploy -- --config wrangler.local.jsonc`. Keep using the original setup key.
 
